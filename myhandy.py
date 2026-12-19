@@ -19,8 +19,8 @@ RECORD_CMD = os.getenv('ARECORD_CMD', 'arecord -r 16000 -c 1 -f S16_LE -t wav').
 BEEP_CMD = os.getenv('BEEP_CMD', 'aplay /usr/share/sounds/sound-icons/glass-water-1.wav').split()
 NOTIFY_CMD = os.getenv('NOTIFY_CMD', 'notify-send -t 1 -h boolean:transient:true').split()
 EXIT_WORD = os.getenv('EXIT_WORD', 'Выход.').lower()
-MODEL_NAME = os.getenv('MODEL_NAME', 'gigaam-v3-e2e-ctc')
-MODEL_PATH = os.getenv('MODEL_PATH', './models')
+MODEL_NAME = os.getenv('MODEL_NAME', 'gigaam-v4-e2e-ctc')
+#MODEL_PATH = os.getenv('MODEL_PATH', './models')
 MODEL_QUANT = os.getenv('MODEL_QUANT', 'int8')
 RECORD_PROCESS = None
 MODEL = None
@@ -102,7 +102,8 @@ def main():
     signal.signal(signal.SIGUSR1, handler)
     
     global MODEL
-    MODEL = onnx_asr.load_model(MODEL_NAME, MODEL_PATH, quantization=MODEL_QUANT) # Загружаем модель ASR
+    MODEL = onnx_asr.load_model(MODEL_NAME, quantization=MODEL_QUANT) # Загружаем модель ASR
+    #MODEL = onnx_asr.load_model(MODEL_NAME, MODEL_PATH, quantization=MODEL_QUANT) # Загружаем модель ASR
     
     os.kill(os.getpid(), signal.SIGUSR1) # Запускаем запись сразу при старте (после загрузки модели)
 
